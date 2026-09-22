@@ -77,7 +77,7 @@ jobs:
                 - name: Configure AWS credentials via OIDC
                   uses: aws-actions/configure-aws-credentials@v4
                   with:
-                    role-to-assume: arn:aws:iam::202533513649:role/GitHubActionsRole
+                    role-to-assume: arn:aws:iam::364503394125:role/GitHubActionsRole
                     aws-region: ${{ env.AWS_REGION }}
 
                 - name: Setup Terraform
