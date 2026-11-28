@@ -1,0 +1,94 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+        - name: backend
+          image: supoclip-backend:latest
+          imagePullPolicy: IfNotPresent
+          command: [".venv/bin/uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000"]
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: supoclip-secrets
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: supoclip-secrets
+                  key: DATABASE_URL_BACKEND
+            - name: PYTHONPATH
+              value: /app
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: SUPOCLIP_SERVICE
+              value: backend
+            - name: TEMP_DIR
+              value: /app/uploads
+            - name: MEDIA_STORAGE
+              value: local
+            - name: REDIS_HOST
+              value: redis
+            - name: REDIS_PORT
+              value: "6379"
+            - name: SELF_HOST
+              value: "true"
+            - name: TRANSCRIPTION_PROVIDER
+              value: assemblyai
+            - name: CORS_ORIGINS
+              value: http://localhost:3107
+            - name: NEXT_PUBLIC_APP_URL
+              value: http://localhost:3107
+          readinessProbe:
+            httpGet:
+              path: /health/db
+              port: 8000
+            initialDelaySeconds: 60
+            timeoutSeconds: 5
+            periodSeconds: 30
+          livenessProbe:
+            httpGet:
+              path: /health/db
+              port: 8000
+            initialDelaySeconds: 90
+            timeoutSeconds: 5
+            periodSeconds: 30
+            failureThreshold: 5
+          resources:
+            requests:
+              memory: 512Mi
+            limits:
+              memory: 3Gi
+          volumeMounts:
+            - name: media
+              mountPath: /app/uploads
+              subPath: uploads
+            - name: media
+              mountPath: /app/clips
+              subPath: clips
+      volumes:
+        - name: media
+          persistentVolumeClaim:
+            claimName: media
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+spec:
+  selector:
+    app: backend
+  ports:
+    - port: 8000
+      targetPort: 8000

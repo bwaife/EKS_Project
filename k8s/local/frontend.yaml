@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+        - name: frontend
+          image: supoclip-frontend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3107
+          envFrom:
+            - secretRef:
+                name: supoclip-secrets
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: supoclip-secrets
+                  key: DATABASE_URL_FRONTEND
+            - name: NEXT_TELEMETRY_DISABLED
+              value: "1"
+            - name: BACKEND_INTERNAL_URL
+              value: http://backend:8000
+            - name: NEXT_PUBLIC_API_URL
+              value: http://localhost:8000
+            - name: NEXT_PUBLIC_APP_URL
+              value: http://localhost:3107
+            - name: NEXT_PUBLIC_SELF_HOST
+              value: "true"
+            - name: BETTER_AUTH_URL
+              value: http://localhost:3107
+          readinessProbe:
+            httpGet:
+              path: /api/auth/get-session
+              port: 3107
+            initialDelaySeconds: 60
+            timeoutSeconds: 5
+            periodSeconds: 30
+          resources:
+            requests:
+              memory: 256Mi
+            limits:
+              memory: 2Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+spec:
+  selector:
+    app: frontend
+  ports:
+    - port: 3107
+      targetPort: 3107
