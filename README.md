@@ -9,7 +9,7 @@ GitOps principles for automated, secure, and observable deployments.
 - Grafana: https://grafana.bwaife.org
 
 ## Architecture
-![Architecture Diagram](docs/EKS_Project.png)
+![Architecture Diagram](eks-gitops-architecture.png)
 
 ## Stack
 | Component | Tool | Purpose |
