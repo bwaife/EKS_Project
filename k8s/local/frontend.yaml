@@ -3,12 +3,6 @@ kind: Deployment
 metadata:
   name: frontend
 spec:
-  type: LoadBalancer
-  selector:
-    app: frontend
-  ports:
-    - port: 3107
-      targetPort: 3107
   replicas: 1
   selector:
     matchLabels:
@@ -63,6 +57,7 @@ kind: Service
 metadata:
   name: frontend
 spec:
+  type: LoadBalancer
   selector:
     app: frontend
   ports:
