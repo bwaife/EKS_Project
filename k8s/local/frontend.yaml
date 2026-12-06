@@ -43,9 +43,10 @@ spec:
             httpGet:
               path: /api/auth/get-session
               port: 3107
-            initialDelaySeconds: 60
+            initialDelaySeconds: 20
             timeoutSeconds: 5
-            periodSeconds: 30
+            periodSeconds: 10
+            failureThreshold: 3
           resources:
             requests:
               memory: 256Mi
