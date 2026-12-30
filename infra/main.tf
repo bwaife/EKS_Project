@@ -33,7 +33,7 @@ module "eks" {
   vpc_id             = module.vpc.vpc_id
   private_subnet_ids = module.vpc.private_subnet_ids
   public_subnet_ids  = module.vpc.public_subnet_ids
-  cluster_version    = "1.37"
+  cluster_version    = "1.35"
   node_instance_type = var.node_instance_type
   node_desired_size  = var.node_desired_size
   node_min_size      = var.node_min_size
