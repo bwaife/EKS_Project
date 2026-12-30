@@ -4,13 +4,13 @@
       {
         "Effect": "Allow",
         "Principal": {
-          "Federated": "arn:aws:iam::214971616850:oidc-provider/oidc.eks.eu-west-1.amazonaws.com/id/EFA63AA16B80CD49DA9F8E98597D2771"
+          "Federated": "arn:aws:iam::214971616850:oidc-provider/oidc.eks.eu-west-1.amazonaws.com/id/F804E4C90C808C0361A71D6778BC1278"
         },
         "Action": "sts:AssumeRoleWithWebIdentity",
         "Condition": {
           "StringEquals": {
-            "oidc.eks.eu-west-1.amazonaws.com/id/EFA63AA16B80CD49DA9F8E98597D2771:sub": "system:serviceaccount:cert-manager:cert-manager",
-            "oidc.eks.eu-west-1.amazonaws.com/id/EFA63AA16B80CD49DA9F8E98597D2771:aud": "sts.amazonaws.com"
+            "oidc.eks.eu-west-1.amazonaws.com/id/F804E4C90C808C0361A71D6778BC1278:sub": "system:serviceaccount:cert-manager:cert-manager",
+            "oidc.eks.eu-west-1.amazonaws.com/id/F804E4C90C808C0361A71D6778BC1278:aud": "sts.amazonaws.com"
           }
         }
       }
