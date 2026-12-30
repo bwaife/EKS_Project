@@ -1,3 +1,9 @@
+# Log group for EKS control plane logs (keeps logs for 7 days to limit cost)
+resource "aws_cloudwatch_log_group" "eks" {
+  name              = "/aws/eks/${var.project_name}-eks-cluster/cluster"
+  retention_in_days = 7
+}
+
 
 # IAM Role for EKS Control Plane 
 resource "aws_iam_role" "eks_cluster" {
@@ -66,7 +72,7 @@ resource "aws_eks_cluster" "main" {
     endpoint_private_access = true
   }
 
-  depends_on = [aws_iam_role_policy_attachment.eks_cluster_policy]
+  depends_on = [aws_iam_role_policy_attachment.eks_cluster_policy, aws_cloudwatch_log_group.eks]
 }
 
 # EKS Node Group
