@@ -29,4 +29,4 @@ spec:
       - dns01:
           route53:
             region: eu-west-1
-            hostedZoneID: Z02462393D8VCU6NS7CEL
+            hostedZoneID: Z08198981K5ANMJ4CXFDW

@@ -4,13 +4,13 @@
       {
         "Effect": "Allow",
         "Principal": {
-          "Federated": "arn:aws:iam::364503394125:oidc-provider/oidc.eks.eu-west-1.amazonaws.com/id/A9E6807306BA442183DD111986612937"
+          "Federated": "arn:aws:iam::214971616850:oidc-provider/oidc.eks.eu-west-1.amazonaws.com/id/NEW_OIDC_ID"
         },
         "Action": "sts:AssumeRoleWithWebIdentity",
         "Condition": {
           "StringEquals": {
-            "oidc.eks.eu-west-1.amazonaws.com/id/A9E6807306BA442183DD111986612937:sub": "system:serviceaccount:kube-system:cluster-autoscaler-aws-cluster-autoscaler",
-            "oidc.eks.eu-west-1.amazonaws.com/id/A9E6807306BA442183DD111986612937:aud": "sts.amazonaws.com"
+            "oidc.eks.eu-west-1.amazonaws.com/id/NEW_OIDC_ID:sub": "system:serviceaccount:kube-system:cluster-autoscaler-aws-cluster-autoscaler",
+            "oidc.eks.eu-west-1.amazonaws.com/id/NEW_OIDC_ID:aud": "sts.amazonaws.com"
           }
         }
       }
