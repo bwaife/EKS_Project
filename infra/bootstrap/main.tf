@@ -14,6 +14,10 @@ provider "aws" {
 
 # S3 bucket for Terraform state
 resource "aws_s3_bucket" "terraform_state" {
+  #checkov:skip=CKV_AWS_144:Cross-region replication not supported on this account type
+  #checkov:skip=CKV_AWS_145:AES256 (SSE-S3) is enough for Terraform state
+  #checkov:skip=CKV_AWS_18:Access logging not needed for a single-user state bucket
+  #checkov:skip=CKV2_AWS_62:Event notifications not needed for a state bucket
   bucket = var.state_bucket_name
 
   lifecycle {
@@ -50,6 +54,7 @@ resource "aws_s3_bucket_public_access_block" "terraform_state" {
 
 # DynamoDB table for state locking
 resource "aws_dynamodb_table" "terraform_locks" {
+  #checkov:skip=CKV_AWS_119:Lock table holds no sensitive data; AWS-managed encryption is enough
   name         = var.dynamodb_table_name
   billing_mode = "PAY_PER_REQUEST"
   hash_key     = "LockID"
@@ -61,5 +66,24 @@ resource "aws_dynamodb_table" "terraform_locks" {
 
   point_in_time_recovery {
     enabled = true
+  }
+}
+
+# Expire old state versions after 90 days
+resource "aws_s3_bucket_lifecycle_configuration" "terraform_state" {
+  bucket = aws_s3_bucket.terraform_state.id
+
+  rule {
+    id     = "expire-old-state-versions"
+    status = "Enabled"
+    filter {}
+
+    noncurrent_version_expiration {
+      noncurrent_days = 90
+    }
+
+    abort_incomplete_multipart_upload {
+      days_after_initiation = 7
+    }
   }
 }

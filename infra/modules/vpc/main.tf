@@ -1,10 +1,12 @@
 # Get available AZs in the region
 data "aws_availability_zones" "available" {
+  #checkov:skip=CKV_AWS_394:Only the first two AZs are used, by index
   state = "available"
 }
 
 # Create VPC
 resource "aws_vpc" "main" {
+  #checkov:skip=CKV2_AWS_11:VPC flow logs off to control cost (portfolio)
   cidr_block           = var.vpc_cidr
   enable_dns_hostnames = true
   enable_dns_support   = true
@@ -113,3 +115,7 @@ resource "aws_route_table_association" "private" {
   route_table_id = aws_route_table.private.id
 }
 
+# Remove all rules from the default security group (nothing uses it)
+resource "aws_default_security_group" "default" {
+  vpc_id = aws_vpc.main.id
+}

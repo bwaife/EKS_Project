@@ -1,5 +1,7 @@
 # Log group for EKS control plane logs (keeps logs for 7 days to limit cost)
 resource "aws_cloudwatch_log_group" "eks" {
+  #checkov:skip=CKV_AWS_338:7-day retention to control cost (portfolio)
+  #checkov:skip=CKV_AWS_158:KMS encryption planned together with CKV_AWS_58
   name              = "/aws/eks/${var.project_name}-eks-cluster/cluster"
   retention_in_days = 7
 }
@@ -62,9 +64,14 @@ resource "aws_iam_role_policy_attachment" "eks_ecr_policy" {
 
 # EKS CLuster
 resource "aws_eks_cluster" "main" {
+  #checkov:skip=CKV_AWS_38:Public endpoint needed for kubectl from local machine (portfolio)
+  #checkov:skip=CKV_AWS_39:Public endpoint needed for kubectl from local machine (portfolio)
+  #checkov:skip=CKV_AWS_58:KMS secrets encryption planned; see README Known Limitations
   name     = "${var.project_name}-eks-cluster"
   version  = var.cluster_version
   role_arn = aws_iam_role.eks_cluster.arn
+
+  enabled_cluster_log_types = ["api", "audit", "authenticator", "controllerManager", "scheduler"]
 
   vpc_config {
     subnet_ids              = concat(var.public_subnet_ids, var.private_subnet_ids)
