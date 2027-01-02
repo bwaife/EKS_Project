@@ -15,13 +15,13 @@ generatorOptions:
 images:   # newTag = the commit SHA from the 12.3 build
   - name: supoclip-backend
     newName: 214971616850.dkr.ecr.eu-west-1.amazonaws.com/supoclip-backend
-    newTag: COMMIT_SHA
+    newTag: 42d0459817f5a9cda50efe98fae84cbf7c858282
   - name: supoclip-worker
     newName: 214971616850.dkr.ecr.eu-west-1.amazonaws.com/supoclip-worker
-    newTag: COMMIT_SHA
+    newTag: 42d0459817f5a9cda50efe98fae84cbf7c858282
   - name: supoclip-frontend
     newName: 214971616850.dkr.ecr.eu-west-1.amazonaws.com/supoclip-frontend
-    newTag: COMMIT_SHA
+    newTag: 42d0459817f5a9cda50efe98fae84cbf7c858282
 patches:
   - target: {kind: Service, name: frontend}
     patch: |-
