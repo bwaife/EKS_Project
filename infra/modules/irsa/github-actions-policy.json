@@ -14,7 +14,9 @@
           "elasticloadbalancing:*",
           "autoscaling:*",
           "cloudwatch:*",
-          "logs:*"
+          "logs:*",
+          "ecr:*",
+          "secretsmanager:*"
         ],
         "Resource": "*"
       }

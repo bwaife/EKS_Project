@@ -31,7 +31,7 @@ variable "private_subnet_cidrs" {
 variable "node_instance_type" {
   description = "EC2 instance type for worker nodes"
   type        = string
-  default     = "t3.medium"
+  default     = "t4g.medium"
 }
 
 variable "node_desired_size" {
