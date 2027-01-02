@@ -1,0 +1,14 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+spec:
+  template:
+    spec:
+      containers:
+        - name: worker
+          env:
+            - name: CORS_ORIGINS
+              value: https://app.bwaife.org
+            - name: NEXT_PUBLIC_APP_URL
+              value: https://app.bwaife.org
