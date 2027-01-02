@@ -1,19 +1,17 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: online-boutique
+  name: supoclip
   namespace: argocd
 spec:
   project: default
   source:
-    repoURL: https://github.com/bwaife/microservices-demo
+    repoURL: https://github.com/bwaife/EKS_Project
     targetRevision: main
-    path: release
-    directory:
-      include: kubernetes-manifests.yaml
+    path: k8s/supoclip/overlays/eks
   destination:
     server: https://kubernetes.default.svc
-    namespace: application
+    namespace: supoclip
   syncPolicy:
     automated:
       prune: true
